@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R∆M | Matrix</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ff66;
+  font-family: monospace;
+  text-align: center;
+  overflow: hidden;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+h1 {
+  margin-top: 35vh;
+  font-size: 65px;
+  text-shadow: 0 0 20px #00ff66;
+}
+p { color: white; }
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<h1>R∆M</h1>
+<p>WELCOME TO MY DIGITAL WORLD</p>
+<p>SYSTEM ONLINE <span id="cursor">_</span></p>
+
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+const letters = "010101RAM";
+const size = 16;
+let drops = [];
+
+function reset() {
+  drops = Array(Math.ceil(canvas.width / size)).fill(1);
+}
+reset();
+
+function draw() {
+  ctx.fillStyle = "rgba(0,0,0,0.08)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#00ff66";
+  ctx.font = size + "px monospace";
+
+  drops.forEach((y, i) => {
+    const char = letters[Math.floor(Math.random() * letters.length)];
+    ctx.fillText(char, i * size, y * size);
+
+    if (y * size > canvas.height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+    drops[i]++;
+  });
+}
+
+setInterval(draw, 40);
+
+setInterval(() => {
+  const cursor = document.getElementById("cursor");
+  cursor.style.visibility =
+    cursor.style.visibility === "hidden" ? "visible" : "hidden";
+}, 500);
+</script>
+
+</body>
+</html>
